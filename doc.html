@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Tools Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app-wrapper">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">✦</div>
+            <div class="logo-text">Aura<span>AI</span></div>
+        </div>
+
+        <div class="nav-label">Main</div>
+
+        <div class="nav-item active" data-page="dashboard">
+            <span class="nav-icon">🏠</span> Dashboard
+        </div>
+        <div class="nav-item" data-page="tools">
+            <span class="nav-icon">🛠️</span> AI Tools
+            <span class="nav-badge">8</span>
+        </div>
+        <div class="nav-item" data-page="models">
+            <span class="nav-icon">🤖</span> Models
+        </div>
+        <div class="nav-item" data-page="analytics">
+            <span class="nav-icon">📊</span> Analytics
+        </div>
+
+        <div class="nav-label">Workspace</div>
+
+        <div class="nav-item" data-page="history">
+            <span class="nav-icon">🕐</span> History
+        </div>
+        <div class="nav-item" data-page="settings">
+            <span class="nav-icon">⚙️</span> Settings
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-avatar">JD</div>
+                <div class="user-info-text">
+                    <div class="user-name">Jane Doe</div>
+                    <div class="user-plan">Pro Plan ✦</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <div style="display:flex;align-items:center;gap:1rem;">
+                <button class="hamburger" id="hamburgerBtn">☰</button>
+                <div class="topbar-left">
+                    <h1 id="pageHeading">Dashboard</h1>
+                    <p id="pageSubheading">Welcome back, Jane 👋</p>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="search-bar">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search tools…" />
+                </div>
+                <div class="icon-btn">
+                    🔔
+                    <span class="notif-dot"></span>
+                </div>
+                <div class="icon-btn">🌙</div>
+            </div>
+        </div>
+
+    
+        <div class="page-view active" id="page-dashboard">
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon purple">🚀</div>
+                    <div class="stat-body">
+                        <div class="stat-label">Total Requests</div>
+                        <div class="stat-value" data-count="24830">0</div>
+                        <div class="stat-trend up">▲ 18% this week</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">🪙</div>
+                    <div class="stat-body">
+                        <div class="stat-label">Tokens Used</div>
+                        <div class="stat-value" data-count="3200000" data-suffix="M" data-divisor="1000000">0</div>
+                        <div class="stat-trend up">▲ 12% vs last month</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon pink">⚡</div>
+                    <div class="stat-body">
+                        <div class="stat-label">Avg Response</div>
+                        <div class="stat-value" data-count="1.4" data-suffix="s" data-float="true">0</div>
+                        <div class="stat-trend down">▼ 0.3s slower</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">✅</div>
+                    <div class="stat-body">
+                        <div class="stat-label">Success Rate</div>
+                        <div class="stat-value" data-count="99.2" data-suffix="%" data-float="true">0</div>
+                        <div class="stat-trend up">▲ Excellent</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="qa-card" style="background:linear-gradient(135deg,#f0e8ff,#e8d5ff);">
+                    <div class="qa-icon">✍️</div>
+                    <div class="qa-label">Generate Text</div>
+                    <div class="qa-sub">GPT-4 powered</div>
+                </div>
+                <div class="qa-card" style="background:linear-gradient(135deg,#d0f0ff,#c8e8ff);">
+                    <div class="qa-icon">🖼️</div>
+                    <div class="qa-label">Create Image</div>
+                    <div class="qa-sub">DALL-E 3</div>
+                </div>
+                <div class="qa-card" style="background:linear-gradient(135deg,#ffe8f0,#ffd6e8);">
+                    <div class="qa-icon">💬</div>
+                    <div class="qa-label">Start Chat</div>
+                    <div class="qa-sub">Claude 3</div>
+                </div>
+                <div class="qa-card" style="background:linear-gradient(135deg,#d4ffe8,#c8f5dc);">
+                    <div class="qa-icon">🔊</div>
+                    <div class="qa-label">Transcribe</div>
+                    <div class="qa-sub">Whisper API</div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="section-grid">
+
+                <!-- Bar Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Weekly Usage</div>
+                            <div class="card-subtitle">API calls per day</div>
+                        </div>
+                        <div class="card-action">This Week</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="bar-chart" id="barChart">
+                            <!-- bars injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Token Ring -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Token Distribution</div>
+                            <div class="card-subtitle">By model · this month</div>
+                        </div>
+                        <div class="card-action">Details</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="token-section">
+                            <div class="ring-wrap">
+                                <svg width="120" height="120" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="48" fill="none" stroke="#f0f4ff" stroke-width="14"/>
+                                    <circle cx="60" cy="60" r="48" fill="none" stroke="#c8b8ff" stroke-width="14"
+                                        stroke-dasharray="301.6" stroke-dashoffset="75.4"
+                                        stroke-linecap="round"/>
+                                    <circle cx="60" cy="60" r="48" fill="none" stroke="#a0c8ff" stroke-width="14"
+                                        stroke-dasharray="301.6" stroke-dashoffset="226.2"
+                                        stroke-linecap="round" opacity="0.6"/>
+                                </svg>
+                                <div class="ring-center-text">
+                                    <div class="ring-pct">3.2M</div>
+                                    <div class="ring-lbl">tokens</div>
+                                </div>
+                            </div>
+                            <div class="token-breakdown" id="tokenBreakdown">
+                                <!-- injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Activity -->
+            <div class="card section-full">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Recent Activity</div>
+                        <div class="card-subtitle">Last 10 interactions</div>
+                    </div>
+                    <div class="card-action">View All</div>
+                </div>
+                <div class="card-body">
+                    <div class="activity-list" id="activityList">
+                        <!-- injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /page-dashboard -->
+
+    
+        <div class="page-view" id="page-tools">
+            <div class="tools-grid" id="toolsGrid">
+                <!-- injected by JS -->
+            </div>
+        </div>
+
+       
+        <div class="page-view" id="page-models">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">AI Model Registry</div>
+                        <div class="card-subtitle">Live status of all deployed models</div>
+                    </div>
+                    <div class="card-action">+ Add Model</div>
+                </div>
+                <div class="card-body" style="padding-top:0.5rem;">
+                    <table class="model-table" id="modelTable">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Status</th>
+                                <th>Requests/min</th>
+                                <th>Load</th>
+                                <th>Latency</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modelTableBody">
+                            <!-- injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="page-view" id="page-analytics">
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon yellow" style="background:var(--pastel-yellow);">📈</div>
+                    <div class="stat-body">
+                        <div class="stat-label">Monthly Calls</div>
+                        <div class="stat-value">142K</div>
+                        <div class="stat-trend up">▲ 34% MoM</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--pastel-orange);">💰</div>
+                    <div class="stat-body">
+                        <div class="stat-label">Est. Cost</div>
+                        <div class="stat-value">$248</div>
+                        <div class="stat-trend neu">— within budget</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--pastel-teal);">🌍</div>
+                    <div class="stat-body">
+                        <div class="stat-label">Regions Active</div>
+                        <div class="stat-value">6</div>
+                        <div class="stat-trend up">▲ 2 new</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:var(--pastel-pink);">🐛</div>
+                    <div class="stat-body">
+                        <div class="stat-label">Error Rate</div>
+                        <div class="stat-value">0.8%</div>
+                        <div class="stat-trend down">▲ slightly high</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card section-full">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Top Tools by Usage</div>
+                        <div class="card-subtitle">Monthly breakdown</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="analyticsBreakdown"><!-- injected by JS --></div>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <div class="page-view" id="page-history">
+            <div class="card section-full">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Request History</div>
+                        <div class="card-subtitle">All past interactions</div>
+                    </div>
+                    <div class="card-action">Export CSV</div>
+                </div>
+                <div class="card-body">
+                    <div class="activity-list" id="historyList"><!-- injected by JS --></div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="page-view" id="page-settings">
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Profile</div>
+                            <div class="card-subtitle">Your account details</div>
+                        </div>
+                    </div>
+                    <div class="card-body" id="profileCard"><!-- injected by JS --></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">API Keys</div>
+                            <div class="card-subtitle">Manage your keys</div>
+                        </div>
+                        <div class="card-action">+ New Key</div>
+                    </div>
+                    <div class="card-body" id="apiKeysCard"><!-- injected by JS --></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
